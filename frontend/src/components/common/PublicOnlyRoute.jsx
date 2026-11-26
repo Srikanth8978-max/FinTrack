@@ -1,16 +1,12 @@
 import { Navigate } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import AuthLoadingScreen from './AuthLoadingScreen';
 
 export default function PublicOnlyRoute({ children }) {
   const { user, loading } = useAuth();
 
   if (loading) {
-    return (
-      <div className="auth-loading-screen" role="status" aria-live="polite">
-        <div className="auth-loading-spinner" aria-hidden="true" />
-        <p className="auth-loading-text">Loading...</p>
-      </div>
-    );
+    return <AuthLoadingScreen message="Checking authentication session..." />;
   }
 
   if (user) {

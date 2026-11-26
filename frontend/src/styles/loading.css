@@ -1,0 +1,493 @@
+/* ==============================================================================
+   FinTrack — Loading Animations & Skeleton Interfaces
+   ============================================================================== */
+
+/* ------------------------------------------------------------------------------
+   1. Global App / Auth Session Loading Screen
+   ------------------------------------------------------------------------------ */
+.app-loading-screen {
+  min-height: calc(100dvh - var(--navbar-height));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg-light);
+  padding: 1.5rem;
+  animation: fadeInAppLoading 0.25s ease-out;
+}
+
+@keyframes fadeInAppLoading {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-loading-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: 2.5rem 2rem;
+  width: 100%;
+  max-width: 400px;
+  box-shadow: 0 16px 36px -8px rgba(16, 29, 66, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.app-loading-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin-bottom: 1.75rem;
+}
+
+.app-loading-logo-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(135deg, var(--color-primary) 0%, #0B4BD6 100%);
+  color: var(--color-white);
+  box-shadow: 0 4px 10px rgba(21, 94, 239, 0.28);
+}
+
+.app-loading-brand-text {
+  font-size: 1.45rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  letter-spacing: -0.02em;
+}
+
+.app-loading-brand-text span {
+  color: var(--color-primary);
+}
+
+.app-loading-spinner-wrap {
+  margin-bottom: 1.25rem;
+}
+
+.app-loading-spinner {
+  width: 44px;
+  height: 44px;
+  border: 3.5px solid var(--color-primary-light);
+  border-top-color: var(--color-primary);
+  border-radius: 50%;
+  animation: spinLoading 0.8s linear infinite;
+}
+
+@keyframes spinLoading {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.app-loading-message {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--color-navy);
+  margin: 0 0 0.35rem 0;
+}
+
+.app-loading-subtext {
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+}
+
+/* ------------------------------------------------------------------------------
+   2. Dashboard Loading Status Indicator
+   ------------------------------------------------------------------------------ */
+.dashboard-loading-status {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  background-color: #EFF6FF;
+  border: 1px solid #DBEAFE;
+  border-radius: var(--radius-lg);
+  padding: 0.9rem 1.25rem;
+  margin-bottom: 2rem;
+  animation: fadeInStatus 0.2s ease-out;
+}
+
+@keyframes fadeInStatus {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.loading-status-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.status-pulsing-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  position: relative;
+}
+
+.status-pulsing-dot::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background-color: var(--color-primary);
+  opacity: 0.4;
+  animation: pulseDot 1.4s ease-out infinite;
+}
+
+@keyframes pulseDot {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.6;
+  }
+  70% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+.loading-status-text-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.loading-status-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: #1E40AF;
+}
+
+.loading-status-subtitle {
+  font-size: 0.8125rem;
+  color: #3B82F6;
+}
+
+/* ------------------------------------------------------------------------------
+   3. Dashboard Skeleton Layout & Shimmer
+   ------------------------------------------------------------------------------ */
+.dashboard-skeleton {
+  display: flex;
+  flex-direction: column;
+  gap: 2.25rem;
+  animation: fadeInSkeleton 0.25s ease-out;
+}
+
+@keyframes fadeInSkeleton {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Reusable Shimmer Element */
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    #F1F5F9 25%,
+    #E2E8F0 50%,
+    #F1F5F9 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmerMove 1.6s ease-in-out infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmerMove {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* Overview Metric Cards Skeleton Grid */
+.skeleton-overview-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.skeleton-metric-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.skeleton-metric-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.skeleton-icon-box {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-pill-small {
+  width: 60px;
+  height: 22px;
+  border-radius: var(--radius-pill);
+}
+
+.skeleton-label-line {
+  width: 50%;
+  height: 14px;
+}
+
+.skeleton-value-line {
+  width: 75%;
+  height: 28px;
+}
+
+.skeleton-footer-line {
+  width: 40%;
+  height: 12px;
+  margin-top: 0.25rem;
+}
+
+/* Calculators Quick Access Skeleton */
+.skeleton-section-header {
+  margin-bottom: 1.25rem;
+}
+
+.skeleton-section-title {
+  width: 220px;
+  height: 24px;
+  margin-bottom: 0.5rem;
+}
+
+.skeleton-section-desc {
+  width: 380px;
+  max-width: 80%;
+  height: 14px;
+}
+
+.skeleton-calculators-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+}
+
+.skeleton-calc-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.skeleton-calc-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: var(--radius-md);
+}
+
+.skeleton-calc-title {
+  width: 70%;
+  height: 18px;
+}
+
+.skeleton-calc-desc {
+  width: 90%;
+  height: 13px;
+}
+
+/* Mid-Section (Chart + Upcoming EMI) Skeleton */
+.skeleton-mid-grid {
+  display: grid;
+  grid-template-columns: 2fr 1.25fr;
+  gap: 1.5rem;
+}
+
+.skeleton-panel-card {
+  background: var(--color-white);
+  border: 1px solid var(--color-card-border);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.skeleton-chart-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem 1rem;
+  min-height: 200px;
+}
+
+.skeleton-circle {
+  width: 140px;
+  height: 140px;
+  border-radius: 50%;
+}
+
+.skeleton-list-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.skeleton-list-item {
+  height: 52px;
+  width: 100%;
+  border-radius: var(--radius-md);
+}
+
+/* ------------------------------------------------------------------------------
+   4. Dedicated Dashboard Error Card
+   ------------------------------------------------------------------------------ */
+.dashboard-error-card {
+  background: var(--color-white);
+  border: 1px solid #FECDD3;
+  border-radius: var(--radius-xl);
+  padding: 3rem 2rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 16px 36px -8px rgba(225, 29, 72, 0.08);
+  margin: 1.5rem 0;
+  animation: fadeInStatus 0.25s ease-out;
+}
+
+.error-icon-wrap {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background-color: #FFF1F2;
+  color: #E11D48;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1.25rem;
+}
+
+.error-card-title {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--color-navy);
+  margin: 0 0 0.5rem 0;
+}
+
+.error-card-message {
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  line-height: 1.55;
+  max-width: 480px;
+  margin: 0 0 1.75rem 0;
+}
+
+.btn-retry-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1.6rem;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary);
+  border: 1.5px solid var(--color-primary);
+  color: var(--color-white);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 8px rgba(21, 94, 239, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-retry-primary:hover:not(:disabled) {
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
+  box-shadow: 0 4px 12px rgba(21, 94, 239, 0.35);
+  transform: translateY(-1px);
+}
+
+.btn-retry-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.spinning {
+  animation: spinLoading 0.8s linear infinite;
+}
+
+/* ------------------------------------------------------------------------------
+   5. Responsive Breakpoints
+   ------------------------------------------------------------------------------ */
+@media (max-width: 1024px) {
+  .skeleton-overview-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .skeleton-calculators-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .skeleton-mid-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .skeleton-overview-grid {
+    grid-template-columns: 1fr;
+  }
+  .skeleton-calculators-grid {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-loading-status {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .app-loading-card {
+    padding: 2rem 1.25rem;
+  }
+}
+
+/* Accessibility: Respect Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .app-loading-spinner,
+  .status-pulsing-dot::after,
+  .spinning {
+    animation: none;
+  }
+  .skeleton-shimmer {
+    animation: none;
+    background: #E2E8F0;
+  }
+}

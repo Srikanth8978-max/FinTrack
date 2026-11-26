@@ -13,6 +13,7 @@ import CompoundInterestPage from './pages/calculators/CompoundInterestPage';
 import EmiCalculatorPage from './pages/calculators/EmiCalculatorPage';
 import LogoutConfirmModal from './components/common/LogoutConfirmModal';
 import './styles/global.css';
+import './styles/loading.css';
 
 export default function App() {
   return (

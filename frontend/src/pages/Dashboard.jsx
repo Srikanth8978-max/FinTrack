@@ -21,6 +21,7 @@ import {
 import { useAuth } from '../hooks/useAuth';
 import { fetchDashboardSummary } from '../services/dashboardService';
 import BorrowingDistributionChart from '../components/dashboard/BorrowingDistributionChart';
+import DashboardSkeleton from '../components/dashboard/DashboardSkeleton';
 import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import '../styles/dashboard.css';
@@ -86,7 +87,7 @@ export default function Dashboard() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Load consolidated dashboard metrics from backend
+  // Load consolidated dashboard metrics from backend (used by Retry buttons)
   const loadDashboard = useCallback(async () => {
     if (!token) return;
     setLoading(true);
@@ -96,7 +97,7 @@ export default function Dashboard() {
       setSummary(data);
     } catch (err) {
       console.error('[Dashboard Summary Fetch Error]', err);
-      setError(err.message || 'Unable to load your financial overview.');
+      setError(err.message || 'Unable to load your financial overview. Please check your connection and try again.');
     } finally {
       setLoading(false);
     }
@@ -115,7 +116,7 @@ export default function Dashboard() {
         .catch((err) => {
           if (!ignore) {
             console.error('[Dashboard Summary Fetch Error]', err);
-            setError(err.message || 'Unable to load your financial overview.');
+            setError(err.message || 'Unable to load your financial overview. Please check your connection and try again.');
             setLoading(false);
           }
         });
@@ -183,37 +184,50 @@ export default function Dashboard() {
             </button>
           </header>
 
-          {/* Network / API Error Alert */}
-          {error && (
-            <div className="dashboard-error-banner" role="alert">
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
-                <AlertCircle size={20} aria-hidden="true" />
-                <span>{error}</span>
+          {/* Error State: Primary card if initial load fails and no summary data exists */}
+          {error && !summary ? (
+            <div className="dashboard-error-card" role="alert">
+              <div className="error-icon-wrap" aria-hidden="true">
+                <AlertCircle size={32} />
               </div>
+              <h2 className="error-card-title">Unable to Load Dashboard</h2>
+              <p className="error-card-message">
+                {error}
+              </p>
               <button
                 type="button"
-                className="btn-retry"
+                className="btn-retry-primary"
                 onClick={loadDashboard}
+                disabled={loading}
                 aria-label="Retry loading dashboard"
               >
-                <RefreshCw size={14} aria-hidden="true" />
-                <span>Retry</span>
+                <RefreshCw size={16} className={loading ? 'spinning' : ''} aria-hidden="true" />
+                <span>{loading ? 'Retrying...' : 'Try Again'}</span>
               </button>
             </div>
-          )}
-
-          {/* Loading Skeleton */}
-          {loading && !summary ? (
-            <div className="dashboard-skeleton-row" aria-label="Loading dashboard metrics">
-              <div className="skeleton-metric-card" />
-              <div className="skeleton-metric-card" />
-              <div className="skeleton-metric-card" />
-              <div className="skeleton-metric-card" />
-              <div className="skeleton-metric-card" />
-              <div className="skeleton-metric-card" />
-            </div>
+          ) : loading && !summary ? (
+            <DashboardSkeleton />
           ) : (
             <>
+              {/* Background refresh error banner (if existing summary is preserved) */}
+              {error && (
+                <div className="dashboard-error-banner" role="alert">
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem' }}>
+                    <AlertCircle size={20} aria-hidden="true" />
+                    <span>{error}</span>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-retry"
+                    onClick={loadDashboard}
+                    disabled={loading}
+                    aria-label="Retry loading dashboard"
+                  >
+                    <RefreshCw size={14} className={loading ? 'spinning' : ''} aria-hidden="true" />
+                    <span>{loading ? 'Retrying...' : 'Retry'}</span>
+                  </button>
+                </div>
+              )}
               {/* ================================================================
                   Section 1: Financial Calculators Quick Access
                   ================================================================ */}

@@ -1,17 +1,13 @@
 import { Navigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../../hooks/useAuth';
+import AuthLoadingScreen from './AuthLoadingScreen';
 
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
   const location = useLocation();
 
   if (loading) {
-    return (
-      <div className="auth-loading-screen" role="status" aria-live="polite">
-        <div className="auth-loading-spinner" aria-hidden="true" />
-        <p className="auth-loading-text">Verifying authentication session...</p>
-      </div>
-    );
+    return <AuthLoadingScreen message="Verifying authentication session..." />;
   }
 
   if (!user) {
